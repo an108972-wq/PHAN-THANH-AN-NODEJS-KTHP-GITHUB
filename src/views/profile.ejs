@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Thông tin cá nhân</h4>
+            </div>
+            <div class="card-body">
+                <% if (!user) { %>
+                    <div class="alert alert-warning">Không tìm thấy thông tin người dùng.</div>
+                <% } else { %>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Tên đăng nhập</label>
+                            <p class="form-control-plaintext"><%= user.username %></p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Email</label>
+                            <p class="form-control-plaintext"><%= user.email %></p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Mã người dùng</label>
+                            <p class="form-control-plaintext"><%= user._id %></p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Tổng đồ dùng</label>
+                            <p class="form-control-plaintext"><%= totalItems %></p>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Thống kê đồ dùng</h4>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4 mb-3">
+                        <div class="p-4 bg-light rounded-4 shadow-sm">
+                            <h5 class="mb-1">Tổng đồ</h5>
+                            <p class="display-6 fw-bold mb-0"><%= totalItems %></p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="p-4 bg-light rounded-4 shadow-sm">
+                            <h5 class="mb-1">Đã đóng gói</h5>
+                            <p class="display-6 fw-bold mb-0 text-success"><%= packedItems %></p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="p-4 bg-light rounded-4 shadow-sm">
+                            <h5 class="mb-1">Chưa đóng gói</h5>
+                            <p class="display-6 fw-bold mb-0 text-danger"><%= unpackedItems %></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="/dashboard" class="btn btn-primary btn-lg">Quay lại Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
